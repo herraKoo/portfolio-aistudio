@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 250" width="250" height="250">
+  <!-- Minimalist Clean Canvas -->
+  <rect width="250" height="250" fill="#ffffff" />
+  
+  <!-- Prominent Monogram Letter B clearly separated from bottom text -->
+  <text 
+    x="125" 
+    y="120" 
+    font-family="'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+    font-size="140" 
+    font-weight="800" 
+    fill="#0f172a" 
+    text-anchor="middle" 
+    dominant-baseline="central"
+    letter-spacing="-0.04em"
+  >B</text>
+
+  <!-- Clear, distinct Company Name Subtitle with ample breathing room -->
+  <text 
+    x="125" 
+    y="218" 
+    font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+    font-size="13" 
+    font-weight="700" 
+    fill="#334155" 
+    text-anchor="middle" 
+    dominant-baseline="auto"
+    letter-spacing="0.12em"
+  >BLACK BUNNY KY</text>
+</svg>

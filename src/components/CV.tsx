@@ -1,159 +1,131 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Briefcase, Calendar, MapPin, Heart } from 'lucide-react';
+import { Briefcase, MapPin, Heart, Printer, Mail } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 const CV: React.FC = () => {
-  const experiences = [
-    {
-      title: "Tietohallinnon assistentti",
-      company: "Orton Oy",
-      logo: "https://www.orton.fi/wp-content/themes/orton/dist/images/orton-logo-2026.svg",
-      period: "01/2024 - Nykyhetki",
-      location: "Helsinki",
-      description: "Potilastietojärjestelmän ylläpito, M365-koulutukset, tietoturvatiimin jäsenyys, kyberturvallisuusdokumentaation rakentaminen ja IT-infran modernisointiprojektit.",
-      skills: ["M365", "Tietoturva", "Kyberturvallisuus", "IT Infra"]
-    },
-    {
-      title: "Trainee – integration engineer",
-      company: "Paulig Oy",
-      logo: "https://www.pauliggroup.com/sites/default/themes/pauliggroup/logo.svg",
-      period: "04/2023 - 10/2023",
-      location: "Helsinki",
-      description: "Azure Logic Apps ja Function Apps -työnkulkujen seuranta, luonti ja testaus kansainvälisessä integraatiotiimissä.",
-      skills: ["Azure Logic Apps", "Function Apps", "Integraatiot", "Cloud"]
-    },
-    {
-      title: "Järjestelmäasiantuntija – turvatulostuspalvelut",
-      company: "Office Innovations Finland Oy",
-      logo: "https://www.oif.fi/wp-content/uploads/OIF_Part-of-Nestit-Group_Red_web.png",
-      period: "08/2021 - 07/2023",
-      location: "Espoo",
-      description: "L2-tason tuki, turvatulostuspalveluiden asennus ja hallinnointi, monitoimilaitteiden monitorointi sekä M365 ja Active Directory ylläpito.",
-      skills: ["L2 Support", "Active Directory", "M365", "Print Services"]
-    },
-    {
-      title: "Järjestelmäasiantuntija – työasematuki",
-      company: "Hilla IT (aiemmin Faktory Oy)",
-      logo: "https://hillait.fi/wp-content/uploads/2021/08/hilla-it-logo-vaaka-rgb.png",
-      period: "11/2017 - 07/2021",
-      location: "Espoo",
-      description: "Service Desk -työskentely, M365-ympäristöjen hallinta, Azure AD, Intune, Autopilot, MDM ja työasemien valvonta.",
-      skills: ["Intune", "Azure AD", "Autopilot", "MDM", "Service Desk"]
-    },
-    {
-      title: "Yrittäjä",
-      company: "Näveri Kimmo Tapani 1864815-5",
-      logo: "https://picsum.photos/seed/entrepreneur1/200",
-      period: "03/2017 - 08/2017",
-      location: "Helsinki",
-      description: "Web-ylläpito, web-kehitys, graafinen suunnittelu, asiakaspalvelu, sosiaalisen median sisällönhallinta. Laitteisto- ja ohjelmistoasennustehtävät.",
-      skills: ["Mac OS", "Suomi", "Microsoft Products", "Customer Engagement", "Englanti", "Ongelmanratkaisu", "Back-End Web Development", "Viestintä"]
-    },
-    {
-      title: "Yrittäjä",
-      company: "Gimlet OÜ",
-      logo: "https://picsum.photos/seed/entrepreneur2/200",
-      period: "03/2016 - 02/2017",
-      location: "Tallinna, Viro",
-      description: "Web-ylläpito, web-kehitys, graafinen suunnittelu, asiakaspalvelu, sosiaalisen median sisällönhallinta.",
-      skills: ["Mac OS", "Suomi", "Microsoft Products", "Customer Engagement", "Englanti", "Ongelmanratkaisu", "Back-End Web Development", "Viestintä"]
-    },
-    {
-      title: "Yrittäjä",
-      company: "Black Bunny Ky",
-      logo: "https://picsum.photos/seed/entrepreneur3/200",
-      period: "09/2014 - 02/2016",
-      location: "Helsinki, Suomi",
-      description: "Web-ylläpito, web-kehitys, graafinen suunnittelu, asiakaspalvelu, sosiaalisen median sisällönhallinta.",
-      skills: ["Mac OS", "Suomi", "Microsoft Products", "Customer Engagement", "Englanti", "Ongelmanratkaisu", "Back-End Web Development", "Viestintä"]
-    },
-    {
-      title: "Ylläpitäjä",
-      company: "Riemurasia Oy",
-      logo: "https://www.riemurasia.net/favicon.ico",
-      period: "05/2010 - 08/2014",
-      location: "Helsinki, Suomi",
-      description: "Web-ylläpito, web-kehitys, graafinen suunnittelu, asiakaspalvelu, sosiaalisen median sisällönhallinta.",
-      skills: ["Suomi", "Microsoft Products", "Customer Engagement", "Englanti", "Ongelmanratkaisu", "Tiimityö", "Viestintä"]
-    },
-    {
-      title: "Varastotyöntekijä",
-      company: "Kouvola cargo handling",
-      logo: "https://picsum.photos/seed/storage1/200",
-      period: "09/2003 - 03/2008",
-      location: "Kouvola",
-      description: "Trukin ajo, tavaroiden keräily, tavaroiden lastaus ja purku käsin tai trukkia käyttäen. Saapuvan tavaran skannaus.",
-      skills: ["Suomi", "Suullinen viestintä", "Sosiaaliset taidot", "Tiimityö"]
-    },
-    {
-      title: "Varastotyöntekijä",
-      company: "Mika Honkanen Oy",
-      logo: "https://picsum.photos/seed/storage2/200",
-      period: "07/2001 - 06/2002",
-      location: "Kouvola",
-      description: "Varastotyö, tavaroiden lastaus ja purku käsin, trukkikuskien avustaminen rahdin lastauksessa ja purussa.",
-      skills: ["Suomi", "Suullinen viestintä", "Sosiaaliset taidot", "Tiimityö"]
-    }
-  ];
+  const { t } = useLanguage();
+  const { 
+    experiences, 
+    skills, 
+    hobbies, 
+    title, 
+    skillsTitle, 
+    hobbiesTitle,
+    printCV,
+    printSubtitle,
+    contactEmail,
+    contactLocation,
+    contactLinkedIn,
+  } = t.cv;
 
-  const skills = [
-    { category: "Pilvi & Infra", items: ["Azure Cloud", "Microsoft Azure", "M365 Hallinta", "Azure Logic Apps", "IAM", "Active Directory", "SaaS", "Proxmox"] },
-    { category: "Kyberturvallisuus", items: ["Information Security", "Cybersecurity", "SIEM", "Incident Response", "Security Management"] },
-    { category: "Verkot", items: ["DNS / DHCP", "Network Security", "WLAN / LAN", "Network Architecture", "Protocols"] },
-    { category: "Kehitys & Työkalut", items: ["Power Automate", "Power Apps", "Git", "DevOps", "PowerShell", "HTML / CSS", "WordPress"] },
-    { category: "Luova työ & AI", items: ["Graafinen suunnittelu", "Generatiivisen keinoälyn edistynyt käyttö", "vibe-coding"] },
-    { category: "Hallinta & Koulutus", items: ["Henkilöstön koulutus", "Tietohallinnon tehtävät", "Potilastietojärjestelmän ylläpito"] },
-    { category: "Käyttöjärjestelmät", items: ["Windows 10/11", "Mac OS", "Linux", "Android", "iOS"] },
-    { category: "Kielet", items: ["Suomi (Äidinkieli)", "Englanti (Erinomainen)"] }
-  ];
-
-  const hobbies = [
-    "Linux", "Videopelit", "Koiran ulkoiluttaminen", "Lenkkeily", "Kokkaaminen", "Uinti"
-  ];
+  const handlePrint = () => {
+    window.print();
+  };
 
   return (
-    <section className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-16">
-          <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">Työkokemus</h2>
-          <div className="h-1.5 w-20 bg-accent rounded-full"></div>
+    <section className="py-24 bg-white dark:bg-gray-950 transition-colors duration-200 print:py-0 print:bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 print:max-w-none print:px-0 print:mx-0">
+        
+        {/* Print-only Header: Self-contained executive résumé banner */}
+        <div className="hidden print:block mb-6 pb-4 border-b-2 border-gray-300">
+          <div className="flex justify-between items-start">
+            <div>
+              <h1 className="text-2xl font-bold font-display text-gray-900 tracking-tight">
+                Kimmo Näveri
+              </h1>
+              <p className="text-sm font-semibold text-accent mt-0.5">
+                {printSubtitle}
+              </p>
+            </div>
+            <div className="text-right text-xs space-y-1 text-gray-700">
+              <div className="flex items-center justify-end gap-1.5 font-medium">
+                <Mail size={12} className="text-gray-500" />
+                <span>{contactEmail}</span>
+              </div>
+              <div className="flex items-center justify-end gap-1.5">
+                <MapPin size={12} className="text-gray-500" />
+                <span>{contactLocation}</span>
+              </div>
+              <div className="text-gray-600 font-mono text-[11px]">
+                {contactLinkedIn}
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
-          <div className="lg:col-span-2 space-y-12">
+        {/* Screen Header with Print Button */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-16 print:hidden">
+          <div>
+            <h2 className="text-3xl md:text-5xl font-display font-bold mb-4 text-gray-900 dark:text-white">
+              {title}
+            </h2>
+            <div className="h-1.5 w-20 bg-accent rounded-full"></div>
+          </div>
+
+          <button
+            type="button"
+            onClick={handlePrint}
+            className="self-start sm:self-auto inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-100 text-sm font-semibold border border-gray-200 dark:border-gray-700 shadow-xs hover:shadow-md transition-all group focus:outline-none focus:ring-2 focus:ring-accent cursor-pointer"
+            title={printCV}
+            aria-label={printCV}
+          >
+            <Printer size={18} className="text-accent group-hover:scale-110 transition-transform" />
+            <span>{printCV}</span>
+          </button>
+        </div>
+
+        {/* Main Content Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-16 print:grid print:grid-cols-3 print:gap-8">
+          
+          {/* Work Experience Timeline */}
+          <div className="lg:col-span-2 print:col-span-2 space-y-12 print:space-y-5">
+            <h3 className="hidden print:block text-base font-bold uppercase tracking-wider text-gray-900 mb-3 pb-1 border-b border-gray-200">
+              {title}
+            </h3>
+
             {experiences.map((exp, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="relative pl-8 border-l-2 border-gray-100 hover:border-accent transition-colors group"
+                transition={{ delay: index * 0.08 }}
+                className="relative pl-8 print:pl-6 border-l-2 border-gray-100 dark:border-gray-800 print:border-gray-300 hover:border-accent dark:hover:border-accent transition-colors group print-avoid-break print:mb-4"
               >
-                <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-2 border-gray-200 group-hover:border-accent transition-colors"></div>
+                <div className="absolute -left-[9px] print:-left-[7.5px] top-0 w-4 h-4 print:w-3.5 print:h-3.5 rounded-full bg-white dark:bg-gray-900 print:bg-white border-2 border-gray-200 dark:border-gray-700 print:border-gray-400 group-hover:border-accent dark:group-hover:border-accent transition-colors"></div>
                 
-                <div className="flex flex-wrap items-center gap-4 mb-2">
-                  <span className="text-sm font-bold text-accent">{exp.period}</span>
-                  <div className="flex items-center gap-1 text-xs text-gray-400">
-                    <MapPin size={14} />
+                <div className="flex flex-wrap items-center gap-4 print:gap-2 mb-2 print:mb-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm print:text-xs font-bold text-accent">{exp.period}</span>
+                    {exp.duration && (
+                      <span className="text-xs print:text-[10px] font-medium text-gray-500 dark:text-gray-400 print:text-gray-700 bg-gray-50 dark:bg-gray-800 print:bg-gray-100 px-2 py-0.5 rounded-full border border-gray-100 dark:border-gray-700 print:border-gray-200">
+                        {exp.duration}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-1 text-xs print:text-[10px] text-gray-400 dark:text-gray-500 print:text-gray-600">
+                    <MapPin size={14} className="print:w-3 print:h-3" />
                     {exp.location}
                   </div>
                 </div>
                 
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 print:gap-2 mb-4 print:mb-2">
                   <div>
-                    <h3 className="text-xl font-bold mb-1">{exp.title}</h3>
-                    <div className="flex items-center gap-2 text-gray-500">
-                      <Briefcase size={16} />
-                      <span className="font-medium">{exp.company}</span>
+                    <h4 className="text-xl print:text-sm font-bold mb-1 print:mb-0.5 text-gray-900 dark:text-white print:text-gray-900">
+                      {exp.title}
+                    </h4>
+                    <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 print:text-gray-700">
+                      <Briefcase size={16} className="print:w-3.5 print:h-3.5" />
+                      <span className="font-medium print:text-xs">{exp.company}</span>
                     </div>
                   </div>
                   {exp.logo && (
-                    <div className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-xl border border-gray-100 p-2 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+                    <div className="w-28 h-28 sm:w-32 sm:h-32 print:w-20 print:h-20 bg-white rounded-2xl print:rounded-xl border border-gray-200/90 dark:border-gray-700/80 p-2.5 print:p-1.5 flex items-center justify-center shrink-0 shadow-xs ring-1 ring-black/5 print:shadow-none overflow-hidden transition-transform duration-200 hover:scale-105">
                       <img 
                         src={exp.logo} 
                         alt={exp.company} 
-                        className="max-w-full max-h-full object-contain"
+                        className="w-full h-full max-w-full max-h-full object-contain"
                         referrerPolicy="no-referrer"
                         onError={(e) => {
                           (e.target as HTMLImageElement).style.display = 'none';
@@ -163,13 +135,16 @@ const CV: React.FC = () => {
                   )}
                 </div>
                 
-                <p className="text-gray-600 mb-6 leading-relaxed">
+                <p className="text-gray-600 dark:text-gray-300 print:text-gray-800 mb-6 print:mb-2.5 leading-relaxed print:text-xs">
                   {exp.description}
                 </p>
                 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 print:gap-1.5">
                   {exp.skills.map(skill => (
-                    <span key={skill} className="px-3 py-1 bg-gray-50 text-gray-500 text-xs rounded-full border border-gray-100">
+                    <span 
+                      key={skill} 
+                      className="px-3 py-1 print:px-2 print:py-0.5 bg-gray-50 dark:bg-gray-800/80 print:bg-gray-100 text-gray-600 dark:text-gray-300 print:text-gray-800 text-xs print:text-[10px] rounded-full border border-gray-100 dark:border-gray-700/80 print:border-gray-200"
+                    >
                       {skill}
                     </span>
                   ))}
@@ -178,14 +153,26 @@ const CV: React.FC = () => {
             ))}
           </div>
 
-          <div className="space-y-8">
-            <h3 className="text-xl font-bold mb-6">Osaaminen</h3>
+          {/* Skills & Hobbies Sidebar */}
+          <div className="space-y-8 print:space-y-4 print:col-span-1">
+            <h3 className="text-xl print:text-base font-bold mb-6 print:mb-3 text-gray-900 dark:text-white print:text-gray-900 pb-1 border-b print:border-gray-200">
+              {skillsTitle}
+            </h3>
+
             {skills.map((skillGroup, index) => (
-              <div key={index} className="p-6 bg-gray-50 rounded-2xl border border-gray-100">
-                <h4 className="text-sm font-bold uppercase tracking-wider text-gray-400 mb-4">{skillGroup.category}</h4>
-                <div className="flex flex-wrap gap-2">
+              <div 
+                key={index} 
+                className="p-6 print:p-3 bg-gray-50 dark:bg-gray-900/60 print:bg-gray-50 rounded-2xl print:rounded-xl border border-gray-100 dark:border-gray-800 print:border-gray-200 print-avoid-break"
+              >
+                <h4 className="text-sm print:text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 print:text-gray-700 mb-3 print:mb-2">
+                  {skillGroup.category}
+                </h4>
+                <div className="flex flex-wrap gap-2 print:gap-1.5">
                   {skillGroup.items.map(item => (
-                    <span key={item} className="px-3 py-1.5 bg-white text-primary text-sm font-medium rounded-lg shadow-sm border border-gray-100">
+                    <span 
+                      key={item} 
+                      className="px-3 py-1.5 print:px-2 print:py-0.5 bg-white dark:bg-gray-800 print:bg-white text-gray-900 dark:text-gray-100 print:text-gray-900 text-sm print:text-[10px] font-medium rounded-lg shadow-sm print:shadow-none border border-gray-100 dark:border-gray-700 print:border-gray-200"
+                    >
                       {item}
                     </span>
                   ))}
@@ -193,20 +180,26 @@ const CV: React.FC = () => {
               </div>
             ))}
 
-            <div className="p-6 bg-accent/5 rounded-2xl border border-accent/10">
-              <div className="flex items-center gap-2 mb-4">
-                <Heart size={18} className="text-accent" />
-                <h3 className="text-lg font-bold">Harrastukset</h3>
+            <div className="p-6 print:p-3 bg-accent/5 dark:bg-accent/10 print:bg-gray-50 rounded-2xl print:rounded-xl border border-accent/10 dark:border-accent/20 print:border-gray-200 print-avoid-break">
+              <div className="flex items-center gap-2 mb-4 print:mb-2">
+                <Heart size={18} className="text-accent print:w-3.5 print:h-3.5" />
+                <h4 className="text-lg print:text-[11px] font-bold text-gray-900 dark:text-white print:text-gray-900 uppercase tracking-wider">
+                  {hobbiesTitle}
+                </h4>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 print:gap-1.5">
                 {hobbies.map(hobby => (
-                  <span key={hobby} className="px-3 py-1.5 bg-white text-gray-600 text-sm font-medium rounded-lg shadow-sm border border-gray-100">
+                  <span 
+                    key={hobby} 
+                    className="px-3 py-1.5 print:px-2 print:py-0.5 bg-white dark:bg-gray-800 print:bg-white text-gray-700 dark:text-gray-200 print:text-gray-800 text-sm print:text-[10px] font-medium rounded-lg shadow-sm print:shadow-none border border-gray-100 dark:border-gray-700 print:border-gray-200"
+                  >
                     {hobby}
                   </span>
                 ))}
               </div>
             </div>
           </div>
+
         </div>
       </div>
     </section>
