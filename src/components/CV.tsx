@@ -24,30 +24,30 @@ const CV: React.FC = () => {
   };
 
   return (
-    <section className="py-24 bg-white dark:bg-gray-950 transition-colors duration-200 print:py-0 print:bg-white">
+    <section className="py-24 bg-white dark:bg-gray-950 transition-colors duration-200 print:py-2 print:bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 print:max-w-none print:px-0 print:mx-0">
         
         {/* Print-only Header: Self-contained executive résumé banner */}
-        <div className="hidden print:block mb-6 pb-4 border-b-2 border-gray-300">
-          <div className="flex justify-between items-start">
+        <div className="hidden print:block mb-6 pb-4 border-b border-gray-300">
+          <div className="flex justify-between items-end gap-6">
             <div>
-              <h1 className="text-2xl font-bold font-display text-gray-900 tracking-tight">
+              <h1 className="text-2xl font-bold font-display text-gray-900 tracking-tight leading-tight">
                 Kimmo Näveri
               </h1>
-              <p className="text-sm font-semibold text-accent mt-0.5">
+              <p className="text-sm font-semibold font-display text-accent mt-1">
                 {printSubtitle}
               </p>
             </div>
-            <div className="text-right text-xs space-y-1 text-gray-700">
+            <div className="text-right text-xs font-sans space-y-1 text-gray-700 leading-snug">
               <div className="flex items-center justify-end gap-1.5 font-medium">
-                <Mail size={12} className="text-gray-500" />
+                <Mail size={12} className="text-gray-500 shrink-0" />
                 <span>{contactEmail}</span>
               </div>
               <div className="flex items-center justify-end gap-1.5">
-                <MapPin size={12} className="text-gray-500" />
+                <MapPin size={12} className="text-gray-500 shrink-0" />
                 <span>{contactLocation}</span>
               </div>
-              <div className="text-gray-600 font-mono text-[11px]">
+              <div className="text-gray-600">
                 {contactLinkedIn}
               </div>
             </div>
@@ -79,22 +79,23 @@ const CV: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-16 print:block">
           
           {/* Work Experience Timeline */}
-          <div className="lg:col-span-2 space-y-12 print:space-y-4">
-            <h3 className="hidden print:block text-base font-bold uppercase tracking-wider text-gray-900 mb-3 pb-1 border-b border-gray-200">
+          <div className="lg:col-span-2">
+            <h3 className="hidden print:block text-sm font-bold font-display uppercase tracking-wider text-gray-900 mb-4 pb-1.5 border-b border-gray-200">
               {title}
             </h3>
 
-            {experiences.map((exp, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.24) }}
-                className="print-timeline-item relative pl-8 print:pl-5 border-l-2 border-gray-100 dark:border-gray-800 print:border-gray-300 hover:border-accent dark:hover:border-accent transition-colors group print-avoid-break print:mb-4"
-              >
-                <div className="absolute -left-[9px] print:-left-[7.5px] top-0 w-4 h-4 print:w-3.5 print:h-3.5 rounded-full bg-white dark:bg-gray-900 print:bg-white border-2 border-gray-200 dark:border-gray-700 print:border-gray-400 group-hover:border-accent dark:group-hover:border-accent transition-colors"></div>
-                
-                <div className="flex flex-wrap items-center gap-4 print:gap-2 mb-2 print:mb-1">
+            <div className="pl-2.5 print:pl-3">
+              {experiences.map((exp, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.24) }}
+                  className="print-timeline-item relative pl-8 print:pl-6 pb-12 last:pb-0 print:pb-5 print:last:pb-1 border-l-2 border-gray-200 dark:border-gray-800 print:border-gray-300 hover:border-accent dark:hover:border-accent transition-colors group print-avoid-break"
+                >
+                  <div className="absolute -left-[9px] print:-left-[8px] top-0.5 w-4 h-4 print:w-3.5 print:h-3.5 rounded-full bg-white dark:bg-gray-900 print:bg-white border-2 border-gray-300 dark:border-gray-700 print:border-gray-400 group-hover:border-accent dark:group-hover:border-accent transition-colors"></div>
+                  
+                  <div className="flex flex-wrap items-center gap-4 print:gap-2 mb-2 print:mb-1">
                   <div className="flex items-center gap-2">
                     <span className="text-sm print:text-xs font-bold text-accent">{exp.period}</span>
                     {exp.duration && (
@@ -149,7 +150,8 @@ const CV: React.FC = () => {
                   ))}
                 </div>
               </motion.div>
-            ))}
+              ))}
+            </div>
           </div>
 
           {/* Skills & Hobbies Sidebar */}
