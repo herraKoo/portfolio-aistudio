@@ -16,12 +16,29 @@ export interface SkillCategory {
   items: string[];
 }
 
+export interface EducationProgressMilestone {
+  label: string;
+  credits: string;
+  status: 'completed' | 'current' | 'upcoming';
+}
+
+export interface EducationProgress {
+  completed: number;
+  total: number;
+  unit: string;
+  title: string;
+  remainingText: string;
+  milestones: EducationProgressMilestone[];
+}
+
 export interface EducationItem {
   degree: string;
   school: string;
   logo: string;
   period: string;
+  status: 'ongoing' | 'completed';
   description: string;
+  progress?: EducationProgress;
 }
 
 export interface CertificateItem {
@@ -95,6 +112,8 @@ export interface TranslationData {
   education: {
     title: string;
     eduSectionTitle: string;
+    ongoingTitle: string;
+    completedTitle: string;
     certSectionTitle: string;
     items: EducationItem[];
     certificates: CertificateItem[];
@@ -325,27 +344,45 @@ export const translations: Record<Language, TranslationData> = {
     education: {
       title: "Koulutus & Sertifikaatit",
       eduSectionTitle: "Koulutus",
+      ongoingTitle: "Meneillään",
+      completedTitle: "Suoritetut",
       certSectionTitle: "Sertifikaatit",
       items: [
-        {
-          degree: "Cyber Master",
-          school: "Management Institute Finland",
-          logo: "/mif-logo.svg",
-          period: "2024 - 2026",
-          description: "Kyberturvallisuuden asiantuntijakoulutus."
-        },
         {
           degree: "Tradenomi (Tietojenkäsittely)",
           school: "Haaga-Helia ammattikorkeakoulu",
           logo: "/haaga-helia-logo.svg",
           period: "2026 - 2028",
-          description: "Tietojenkäsittelyn tradenomiopinnot erikoistuen ICT-infrastruktuuriin ja pilvipalveluihin. Siirryin XAMK:ista siirtohaulla Haaga-Heliaan, jonka monipuolinen ja käytännönläheinen kurssitarjonta vastaa erinomaisesti ammatillista kiinnostustani infra- ja pilviteknologioihin."
+          status: "ongoing",
+          description: "Tietojenkäsittelyn tradenomiopinnot erikoistuen ICT-infrastruktuuriin ja pilvipalveluihin. Siirryin XAMK:ista siirtohaulla Haaga-Heliaan, jonka monipuolinen ja käytännönläheinen kurssitarjonta vastaa erinomaisesti ammatillista kiinnostustani infra- ja pilviteknologioihin.",
+          progress: {
+            completed: 139,
+            total: 210,
+            unit: "op",
+            title: "Opintojen edistyminen",
+            remainingText: "Enää 71 op jäljellä valmistumiseen",
+            milestones: [
+              { label: "Aloitus", credits: "0 op", status: "completed" },
+              { label: "Puoliväli", credits: "105 op", status: "completed" },
+              { label: "Nykyhetki", credits: "139 op", status: "current" },
+              { label: "Valmistuminen", credits: "210 op", status: "upcoming" }
+            ]
+          }
+        },
+        {
+          degree: "Cyber Master",
+          school: "Management Institute Finland",
+          logo: "/mif-logo.svg",
+          period: "2024 - 2026",
+          status: "completed",
+          description: "Kyberturvallisuuden asiantuntijakoulutus."
         },
         {
           degree: "Tradenomi (Tietojenkäsittely)",
           school: "Kaakkois-Suomen Ammattikorkeakoulu (XAMK)",
           logo: "/xamk-logo.svg",
           period: "2025 - 2026",
+          status: "completed",
           description: "Tietojenkäsittelyn AMK-opinnot ohjelmistokehityksen pääaineessa. Vahva pohja sovelluskehitykseen, ohjelmointiin sekä modernien IT-ratkaisujen perusteisiin ennen siirtymistä syventämään ICT-infra- ja pilviosaamista."
         },
         {
@@ -353,6 +390,7 @@ export const translations: Record<Language, TranslationData> = {
           school: "Amiedu",
           logo: "/amiedu-logo.svg",
           period: "2018 - 2019",
+          status: "completed",
           description: "Ammatillinen perustutkinto järjestelmäasiantuntijaksi."
         }
       ],
@@ -740,27 +778,45 @@ export const translations: Record<Language, TranslationData> = {
     education: {
       title: "Education & Certifications",
       eduSectionTitle: "Education",
+      ongoingTitle: "In Progress",
+      completedTitle: "Completed",
       certSectionTitle: "Certifications",
       items: [
-        {
-          degree: "Cyber Master",
-          school: "Management Institute Finland",
-          logo: "/mif-logo.svg",
-          period: "2024 - 2026",
-          description: "Comprehensive cybersecurity specialist professional program."
-        },
         {
           degree: "Bachelor of Business Administration (BBA) – IT",
           school: "Haaga-Helia University of Applied Sciences",
           logo: "/haaga-helia-logo.svg",
           period: "2026 - 2028",
-          description: "BBA in Business Information Technology, specializing in ICT Infrastructure and Cloud Services. Transferred from XAMK via the official transfer application system to take advantage of Haaga-Helia's comprehensive curriculum directly aligned with ICT infrastructure and cloud computing."
+          status: "ongoing",
+          description: "BBA in Business Information Technology, specializing in ICT Infrastructure and Cloud Services. Transferred from XAMK via the official transfer application system to take advantage of Haaga-Helia's comprehensive curriculum directly aligned with ICT infrastructure and cloud computing.",
+          progress: {
+            completed: 139,
+            total: 210,
+            unit: "ECTS",
+            title: "Degree Progress",
+            remainingText: "Only 71 ECTS remaining until graduation",
+            milestones: [
+              { label: "Start", credits: "0 ECTS", status: "completed" },
+              { label: "Halfway", credits: "105 ECTS", status: "completed" },
+              { label: "Current", credits: "139 ECTS", status: "current" },
+              { label: "Graduation", credits: "210 ECTS", status: "upcoming" }
+            ]
+          }
+        },
+        {
+          degree: "Cyber Master",
+          school: "Management Institute Finland",
+          logo: "/mif-logo.svg",
+          period: "2024 - 2026",
+          status: "completed",
+          description: "Comprehensive cybersecurity specialist professional program."
         },
         {
           degree: "Bachelor of Business Administration (BBA) – IT",
           school: "South-Eastern Finland University of Applied Sciences (XAMK)",
           logo: "/xamk-logo.svg",
           period: "2025 - 2026",
+          status: "completed",
           description: "BBA degree studies in Business Information Technology majoring in Software Development. Built strong core competencies in programming and application development prior to transferring to deepen ICT infrastructure and cloud specialization."
         },
         {
@@ -768,6 +824,7 @@ export const translations: Record<Language, TranslationData> = {
           school: "Amiedu",
           logo: "/amiedu-logo.svg",
           period: "2018 - 2019",
+          status: "completed",
           description: "Vocational qualification focused on network systems and administration."
         }
       ],

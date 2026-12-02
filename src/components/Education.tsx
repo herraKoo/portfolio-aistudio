@@ -1,18 +1,144 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { GraduationCap, Award, X, ExternalLink } from 'lucide-react';
+import { GraduationCap, Award, X, ExternalLink, CheckCircle2, Flag } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { CertificateItem } from '../data/translations';
+import { CertificateItem, EducationItem } from '../data/translations';
 
 const Education: React.FC = () => {
-  const { t } = useLanguage();
-  const { title, eduSectionTitle, certSectionTitle, items, certificates, closeModal, viewOriginal } = t.education;
+  const { language, t } = useLanguage();
+  const {
+    title,
+    eduSectionTitle,
+    ongoingTitle,
+    completedTitle,
+    certSectionTitle,
+    items,
+    certificates,
+    closeModal,
+    viewOriginal,
+  } = t.education;
   const [selectedCert, setSelectedCert] = React.useState<null | CertificateItem>(null);
+
+  const ongoingItems = items.filter((item) => item.status === 'ongoing');
+  const completedItems = items.filter((item) => item.status === 'completed');
 
   const handleCertClick = (cert: CertificateItem) => {
     if (cert.badge || cert.url) {
       setSelectedCert(cert);
     }
+  };
+
+  const renderEducationCard = (item: EducationItem, index: number) => {
+    const progressPercentage = item.progress
+      ? Math.min(100, Math.round((item.progress.completed / item.progress.total) * 1000) / 10)
+      : 0;
+    const formattedPercentage =
+      language === 'fi'
+        ? progressPercentage.toFixed(1).replace('.', ',')
+        : progressPercentage.toFixed(1);
+
+    return (
+      <motion.div
+        key={`${item.school}-${item.period}-${index}`}
+        initial={{ opacity: 0, x: -20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: index * 0.1 }}
+        className="bg-white dark:bg-gray-900 p-8 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <div>
+            <span className="text-sm font-bold text-accent mb-1 block">{item.period}</span>
+            <h4 className="text-xl font-bold mb-1 text-gray-900 dark:text-white">{item.degree}</h4>
+            <p className="text-gray-500 dark:text-gray-400 font-medium">{item.school}</p>
+          </div>
+          {item.logo && (
+            <div className="w-28 h-28 sm:w-32 sm:h-32 bg-white rounded-2xl p-2.5 flex items-center justify-center shrink-0 border border-gray-200/90 dark:border-gray-700/80 shadow-xs ring-1 ring-black/5 overflow-hidden transition-transform duration-200 hover:scale-105">
+              <img 
+                src={item.logo} 
+                alt={item.school} 
+                className="w-full h-full max-w-full max-h-full object-contain"
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).style.display = 'none';
+                }}
+              />
+            </div>
+          )}
+        </div>
+        <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-sm">{item.description}</p>
+
+        {item.progress && (
+          <div className="mt-6 pt-5 border-t border-gray-100 dark:border-gray-800">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+              <span className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                {item.progress.title}
+              </span>
+              <div className="flex items-baseline gap-2 tabular-nums">
+                <span className="text-sm font-bold text-gray-900 dark:text-white">
+                  {item.progress.completed} / {item.progress.total} {item.progress.unit}
+                </span>
+                <span className="text-sm font-bold text-accent">
+                  ({formattedPercentage} %)
+                </span>
+              </div>
+            </div>
+
+            {/* Progress timeline track */}
+            <div className="relative h-3 w-full rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden mb-4">
+              <motion.div
+                initial={{ width: 0 }}
+                whileInView={{ width: `${progressPercentage}%` }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.9, ease: 'easeOut', delay: 0.15 }}
+                className="h-full rounded-full bg-accent relative"
+              />
+              {/* Halfway marker line (50%) */}
+              <div
+                className="absolute top-0 bottom-0 left-1/2 w-0.5 bg-white/70 dark:bg-gray-900/70"
+                aria-hidden="true"
+              />
+            </div>
+
+            {/* Status milestones */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+              {item.progress.milestones.map((milestone, mIdx) => (
+                <div
+                  key={mIdx}
+                  className={`rounded-xl px-2.5 py-2 border text-xs transition-colors ${
+                    milestone.status === 'current'
+                      ? 'bg-accent/10 dark:bg-accent/15 border-accent/40 text-gray-900 dark:text-white'
+                      : milestone.status === 'completed'
+                        ? 'bg-gray-50 dark:bg-gray-800/60 border-gray-200/70 dark:border-gray-700/70 text-gray-700 dark:text-gray-200'
+                        : 'bg-gray-50/60 dark:bg-gray-800/30 border-gray-100 dark:border-gray-800 text-gray-500 dark:text-gray-400'
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5 font-semibold mb-0.5">
+                    {milestone.status === 'completed' && (
+                      <CheckCircle2 size={13} className="text-emerald-500 shrink-0" />
+                    )}
+                    {milestone.status === 'current' && (
+                      <span className="w-2 h-2 rounded-full bg-accent shrink-0" />
+                    )}
+                    {milestone.status === 'upcoming' && (
+                      <Flag size={12} className="text-gray-400 dark:text-gray-500 shrink-0" />
+                    )}
+                    <span className="truncate">{milestone.label}</span>
+                  </div>
+                  <span className={`block tabular-nums ${milestone.status === 'current' ? 'text-accent font-bold' : 'text-gray-500 dark:text-gray-400'}`}>
+                    {milestone.credits}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
+              {item.progress.remainingText}
+            </p>
+          </div>
+        )}
+      </motion.div>
+    );
   };
 
   return (
@@ -35,38 +161,37 @@ const Education: React.FC = () => {
               <h3 className="text-2xl font-bold text-gray-900 dark:text-white">{eduSectionTitle}</h3>
             </div>
 
-            {items.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-white dark:bg-gray-900 p-8 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow"
-              >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-                  <div>
-                    <span className="text-sm font-bold text-accent mb-1 block">{item.period}</span>
-                    <h4 className="text-xl font-bold mb-1 text-gray-900 dark:text-white">{item.degree}</h4>
-                    <p className="text-gray-500 dark:text-gray-400 font-medium">{item.school}</p>
-                  </div>
-                  {item.logo && (
-                    <div className="w-28 h-28 sm:w-32 sm:h-32 bg-white rounded-2xl p-2.5 flex items-center justify-center shrink-0 border border-gray-200/90 dark:border-gray-700/80 shadow-xs ring-1 ring-black/5 overflow-hidden transition-transform duration-200 hover:scale-105">
-                      <img 
-                        src={item.logo} 
-                        alt={item.school} 
-                        className="w-full h-full max-w-full max-h-full object-contain"
-                        referrerPolicy="no-referrer"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).style.display = 'none';
-                        }}
-                      />
-                    </div>
+            {ongoingItems.length > 0 && (
+              <div className="space-y-5">
+                <div className="flex items-center gap-3">
+                  <span className="w-2 h-2 rounded-full bg-accent shrink-0" />
+                  <h4 className="text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-200">
+                    {ongoingTitle}
+                  </h4>
+                  <div className="h-px flex-1 bg-gray-200 dark:bg-gray-800" />
+                </div>
+                <div className="space-y-6">
+                  {ongoingItems.map((item, index) => renderEducationCard(item, index))}
+                </div>
+              </div>
+            )}
+
+            {completedItems.length > 0 && (
+              <div className="space-y-5 pt-2">
+                <div className="flex items-center gap-3">
+                  <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
+                  <h4 className="text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-200">
+                    {completedTitle}
+                  </h4>
+                  <div className="h-px flex-1 bg-gray-200 dark:bg-gray-800" />
+                </div>
+                <div className="space-y-6">
+                  {completedItems.map((item, index) =>
+                    renderEducationCard(item, ongoingItems.length + index)
                   )}
                 </div>
-                <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-sm">{item.description}</p>
-              </motion.div>
-            ))}
+              </div>
+            )}
           </div>
 
           {/* Certificates */}
