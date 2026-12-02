@@ -27,40 +27,44 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     <section className="pt-6 pb-14 sm:pt-10 sm:pb-20 lg:pt-14 lg:pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Hero Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 md:landscape:grid-cols-12 xl:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+          {/* Portrait Column: own row before heading on mobile & portrait tablet; right side on landscape tablet & desktop */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.45 }}
+            className="order-1 md:landscape:order-2 xl:order-2 md:landscape:col-span-5 xl:col-span-5"
+          >
+            <div className="w-48 h-48 sm:w-60 sm:h-60 md:w-72 md:h-72 md:landscape:w-full md:landscape:max-w-[340px] md:landscape:h-auto md:landscape:aspect-square xl:w-full xl:max-w-[380px] xl:h-auto xl:aspect-square md:landscape:ml-auto xl:ml-auto rounded-2xl bg-gray-100 dark:bg-gray-800 overflow-hidden border border-gray-200 dark:border-gray-800 shadow-sm">
+              {!imgError ? (
+                <img
+                  src={profileImage}
+                  alt={t.hero.name}
+                  referrerPolicy="no-referrer"
+                  onError={() => setImgError(true)}
+                  className="object-cover object-top w-full h-full"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-accent/10 text-accent font-display font-bold text-5xl">
+                  KN
+                </div>
+              )}
+            </div>
+          </motion.div>
+
+          {/* Text Column */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-7"
+            transition={{ duration: 0.45, delay: 0.05 }}
+            className="order-2 md:landscape:order-1 xl:order-1 md:landscape:col-span-7 xl:col-span-7"
           >
-            {/* Mobile & Tablet portrait + identity lockup (always visible below lg) */}
-            <div className="flex items-center gap-4 sm:gap-5 mb-5 lg:block lg:mb-0">
-              <div className="lg:hidden w-20 h-20 sm:w-28 sm:h-28 rounded-2xl overflow-hidden shrink-0 border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-800 shadow-sm">
-                {!imgError ? (
-                  <img
-                    src={profileImage}
-                    alt={t.hero.name}
-                    referrerPolicy="no-referrer"
-                    onError={() => setImgError(true)}
-                    className="w-full h-full object-cover object-top"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-accent/10 text-accent font-display font-bold text-2xl">
-                    KN
-                  </div>
-                )}
-              </div>
-
-              <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-accent mb-1 sm:mb-2">
-                  {t.hero.badge}
-                </p>
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold leading-tight text-gray-900 dark:text-white lg:mb-5 text-balance">
-                  {t.hero.name}<span className="text-accent">.</span>
-                </h1>
-              </div>
-            </div>
+            <p className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-accent mb-2 sm:mb-3">
+              {t.hero.badge}
+            </p>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold leading-tight text-gray-900 dark:text-white mb-4 sm:mb-5 text-balance">
+              {t.hero.name}<span className="text-accent">.</span>
+            </h1>
 
             <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 mb-7 sm:mb-8 max-w-2xl leading-relaxed">
               {t.hero.subtitle}
@@ -82,30 +86,6 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                 <span>{t.hero.contact}</span>
                 <Mail size={17} />
               </a>
-            </div>
-          </motion.div>
-
-          {/* Desktop Portrait Column */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="hidden lg:block lg:col-span-5"
-          >
-            <div className="aspect-square max-w-[380px] ml-auto rounded-2xl bg-gray-100 dark:bg-gray-800 overflow-hidden border border-gray-200 dark:border-gray-800 shadow-sm">
-              {!imgError ? (
-                <img
-                  src={profileImage}
-                  alt={t.hero.name}
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgError(true)}
-                  className="object-cover object-top w-full h-full"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center bg-accent/10 text-accent font-display font-bold text-6xl">
-                  KN
-                </div>
-              )}
             </div>
           </motion.div>
         </div>
