@@ -7,16 +7,20 @@ import CV from './components/CV';
 import Education from './components/Education';
 import Portfolio from './components/Portfolio';
 import { ThemeProvider } from './context/ThemeContext';
-import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { LanguageProvider } from './context/LanguageContext';
 
 function AppContent() {
   const [activeTab, setActiveTab] = React.useState('home');
-  const { language } = useLanguage();
+
+  const handleTabChange = (tab: string) => {
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const renderContent = () => {
     switch (activeTab) {
       case 'home':
-        return <Hero onExplore={() => setActiveTab('portfolio')} />;
+        return <Hero onNavigate={handleTabChange} />;
       case 'cv':
         return <CV />;
       case 'education':
@@ -24,13 +28,13 @@ function AppContent() {
       case 'portfolio':
         return <Portfolio />;
       default:
-        return <Hero onExplore={() => setActiveTab('portfolio')} />;
+        return <Hero onNavigate={handleTabChange} />;
     }
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-200 selection:bg-accent/20 selection:text-accent print:bg-white print:text-gray-900">
-      <Header activeTab={activeTab} setActiveTab={setActiveTab} />
+      <Header activeTab={activeTab} setActiveTab={handleTabChange} />
       
       <main className="flex-grow pt-16 print:pt-0">
         <AnimatePresence mode="wait">

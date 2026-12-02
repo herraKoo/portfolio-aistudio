@@ -95,6 +95,13 @@ export interface TranslationData {
     contact: string;
     experienceYears: string;
     experienceLabel: string;
+    viewCv: string;
+    viewEducation: string;
+    viewPortfolio: string;
+    certsCountLabel: string;
+    projectsCountLabel: string;
+    ongoingLabel: string;
+    highlightsAriaLabel: string;
   };
   cv: {
     title: string;
@@ -213,6 +220,13 @@ export const translations: Record<Language, TranslationData> = {
       contact: 'Ota yhteyttä',
       experienceYears: '5+ Vuotta',
       experienceLabel: 'Kokemusta',
+      viewCv: 'Avaa CV & työkokemus',
+      viewEducation: 'Katso koulutus',
+      viewPortfolio: 'Selaa projekteja',
+      certsCountLabel: 'sertifikaattia',
+      projectsCountLabel: 'projektia',
+      ongoingLabel: 'Meneillään',
+      highlightsAriaLabel: 'Sivuston pääosiot',
     },
     cv: {
       title: 'Työkokemus',
@@ -647,6 +661,13 @@ export const translations: Record<Language, TranslationData> = {
       contact: 'Get in Touch',
       experienceYears: '5+ Years',
       experienceLabel: 'Experience',
+      viewCv: 'Open CV & Experience',
+      viewEducation: 'View Education',
+      viewPortfolio: 'Browse Projects',
+      certsCountLabel: 'certifications',
+      projectsCountLabel: 'projects',
+      ongoingLabel: 'In Progress',
+      highlightsAriaLabel: 'Main portfolio sections',
     },
     cv: {
       title: 'Work Experience',
