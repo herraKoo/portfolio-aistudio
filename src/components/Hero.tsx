@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, Mail, Briefcase, GraduationCap, FolderKanban } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import profileImage from '../assets/images/portrait_approachable_pro_1795692499180.jpg';
+import profileImage from '../assets/images/hero_profile_updated_1796209404296.jpg';
 
 export type NavTab = 'home' | 'cv' | 'education' | 'portfolio';
 
