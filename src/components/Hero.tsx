@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, Mail, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import profileImage from '../assets/images/portrait_approachable_pro_1795692499180.jpg';
 
 const Hero: React.FC<{ onExplore: () => void }> = ({ onExplore }) => {
   const { t } = useLanguage();
@@ -51,10 +52,9 @@ const Hero: React.FC<{ onExplore: () => void }> = ({ onExplore }) => {
           >
             <div className="aspect-square rounded-3xl bg-gray-100 dark:bg-gray-800 overflow-hidden relative border border-gray-200 dark:border-gray-800">
               <img 
-                src="https://picsum.photos/seed/dev/800/800" 
+                src={profileImage} 
                 alt="Developer Profile" 
                 className="object-cover w-full h-full grayscale hover:grayscale-0 transition-all duration-700"
-                referrerPolicy="no-referrer"
               />
               <div className="absolute inset-0 border-[20px] border-white/20 dark:border-gray-900/30 pointer-events-none"></div>
             </div>

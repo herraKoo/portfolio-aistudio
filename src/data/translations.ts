@@ -189,7 +189,7 @@ export const translations: Record<Language, TranslationData> = {
     hero: {
       badge: 'IT-asiantuntija & Integraatio-osaaja',
       name: 'Kimmo Näveri',
-      subtitle: 'Erikoistunut pilvi-integraatioihin, tietohallintoon ja kyberturvallisuuteen. Rakennan vakaita ja turvallisia IT-ympäristöjä intohimolla tekniikkaan.',
+      subtitle: 'Erikoistunut ICT-infrastruktuuriin, kyberturvallisuuteen ja tietohallinnon projekteihin. Innostun uusien teknologioiden käyttöönotosta sekä henkilöstön kouluttamisesta, jotta modernit ratkaisut saadaan aidosti toimimaan osana arkea.',
       explore: 'Katso projektit',
       contact: 'Ota yhteyttä',
       experienceYears: '5+ Vuotta',
@@ -604,7 +604,7 @@ export const translations: Record<Language, TranslationData> = {
     hero: {
       badge: 'IT Specialist & Integration Engineer',
       name: 'Kimmo Näveri',
-      subtitle: 'Specialized in cloud integrations, IT administration, and cybersecurity. Designing robust and secure IT ecosystems with passion and precision.',
+      subtitle: 'Specialized in ICT infrastructure, cybersecurity, and IT administration projects. Passionate about adopting new technologies and empowering teams through training so modern tools seamlessly support everyday work.',
       explore: 'View Projects',
       contact: 'Get in Touch',
       experienceYears: '5+ Years',
