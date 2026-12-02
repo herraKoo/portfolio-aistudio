@@ -33,7 +33,7 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-200 selection:bg-accent/20 selection:text-accent print:bg-white print:text-gray-900">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-200 selection:bg-accent/20 selection:text-accent print:block print:min-h-0 print:bg-white print:text-gray-900">
       <Header activeTab={activeTab} setActiveTab={handleTabChange} />
       
       <main className="flex-grow pt-16 print:pt-0">

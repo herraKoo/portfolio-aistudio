@@ -76,10 +76,10 @@ const CV: React.FC = () => {
         </div>
 
         {/* Main Content Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-16 print:grid print:grid-cols-3 print:gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-16 print:block">
           
           {/* Work Experience Timeline */}
-          <div className="lg:col-span-2 print:col-span-2 space-y-12 print:space-y-5">
+          <div className="lg:col-span-2 space-y-12 print:space-y-4">
             <h3 className="hidden print:block text-base font-bold uppercase tracking-wider text-gray-900 mb-3 pb-1 border-b border-gray-200">
               {title}
             </h3>
@@ -87,11 +87,10 @@ const CV: React.FC = () => {
             {experiences.map((exp, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08 }}
-                className="relative pl-8 print:pl-6 border-l-2 border-gray-100 dark:border-gray-800 print:border-gray-300 hover:border-accent dark:hover:border-accent transition-colors group print-avoid-break print:mb-4"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.24) }}
+                className="print-timeline-item relative pl-8 print:pl-5 border-l-2 border-gray-100 dark:border-gray-800 print:border-gray-300 hover:border-accent dark:hover:border-accent transition-colors group print-avoid-break print:mb-4"
               >
                 <div className="absolute -left-[9px] print:-left-[7.5px] top-0 w-4 h-4 print:w-3.5 print:h-3.5 rounded-full bg-white dark:bg-gray-900 print:bg-white border-2 border-gray-200 dark:border-gray-700 print:border-gray-400 group-hover:border-accent dark:group-hover:border-accent transition-colors"></div>
                 
@@ -110,7 +109,7 @@ const CV: React.FC = () => {
                   </div>
                 </div>
                 
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 print:gap-2 mb-4 print:mb-2">
+                <div className="flex flex-col md:flex-row md:items-center print:flex-row print:items-center justify-between gap-4 print:gap-3 mb-4 print:mb-1.5">
                   <div>
                     <h4 className="text-xl print:text-sm font-bold mb-1 print:mb-0.5 text-gray-900 dark:text-white print:text-gray-900">
                       {exp.title}
@@ -121,7 +120,7 @@ const CV: React.FC = () => {
                     </div>
                   </div>
                   {exp.logo && (
-                    <div className="w-28 h-28 sm:w-32 sm:h-32 print:w-20 print:h-20 bg-white rounded-2xl print:rounded-xl border border-gray-200/90 dark:border-gray-700/80 p-2.5 print:p-1.5 flex items-center justify-center shrink-0 shadow-xs ring-1 ring-black/5 print:shadow-none overflow-hidden transition-transform duration-200 hover:scale-105">
+                    <div className="w-28 h-28 sm:w-32 sm:h-32 print:w-16 print:h-16 bg-white rounded-2xl print:rounded-xl border border-gray-200/90 dark:border-gray-700/80 p-2.5 print:p-1 flex items-center justify-center shrink-0 shadow-xs ring-1 ring-black/5 print:shadow-none overflow-hidden transition-transform duration-200 hover:scale-105">
                       <img 
                         src={exp.logo} 
                         alt={exp.company} 
@@ -135,7 +134,7 @@ const CV: React.FC = () => {
                   )}
                 </div>
                 
-                <p className="text-gray-600 dark:text-gray-300 print:text-gray-800 mb-6 print:mb-2.5 leading-relaxed print:text-xs">
+                <p className="text-gray-600 dark:text-gray-300 print:text-gray-800 mb-6 print:mb-2 leading-relaxed print:text-xs">
                   {exp.description}
                 </p>
                 
@@ -154,48 +153,50 @@ const CV: React.FC = () => {
           </div>
 
           {/* Skills & Hobbies Sidebar */}
-          <div className="space-y-8 print:space-y-4 print:col-span-1">
-            <h3 className="text-xl print:text-base font-bold mb-6 print:mb-3 text-gray-900 dark:text-white print:text-gray-900 pb-1 border-b print:border-gray-200">
+          <div className="space-y-8 print:space-y-0 print:mt-6">
+            <h3 className="text-xl print:text-base font-bold mb-6 print:mb-3 text-gray-900 dark:text-white print:text-gray-900 pb-1 border-b print:border-gray-200 print:uppercase print:tracking-wider">
               {skillsTitle}
             </h3>
 
-            {skills.map((skillGroup, index) => (
-              <div 
-                key={index} 
-                className="p-6 print:p-3 bg-gray-50 dark:bg-gray-900/60 print:bg-gray-50 rounded-2xl print:rounded-xl border border-gray-100 dark:border-gray-800 print:border-gray-200 print-avoid-break"
-              >
-                <h4 className="text-sm print:text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 print:text-gray-700 mb-3 print:mb-2">
-                  {skillGroup.category}
-                </h4>
+            <div className="space-y-8 print:space-y-0 print:grid print:grid-cols-2 print:gap-3">
+              {skills.map((skillGroup, index) => (
+                <div 
+                  key={index} 
+                  className="p-6 print:p-3 bg-gray-50 dark:bg-gray-900/60 print:bg-gray-50 rounded-2xl print:rounded-xl border border-gray-100 dark:border-gray-800 print:border-gray-200 print-avoid-break"
+                >
+                  <h4 className="text-sm print:text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 print:text-gray-700 mb-3 print:mb-2">
+                    {skillGroup.category}
+                  </h4>
+                  <div className="flex flex-wrap gap-2 print:gap-1.5">
+                    {skillGroup.items.map(item => (
+                      <span 
+                        key={item} 
+                        className="px-3 py-1.5 print:px-2 print:py-0.5 bg-white dark:bg-gray-800 print:bg-white text-gray-900 dark:text-gray-100 print:text-gray-900 text-sm print:text-[10px] font-medium rounded-lg shadow-sm print:shadow-none border border-gray-100 dark:border-gray-700 print:border-gray-200"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+
+              <div className="p-6 print:p-3 bg-accent/5 dark:bg-accent/10 print:bg-gray-50 rounded-2xl print:rounded-xl border border-accent/10 dark:border-accent/20 print:border-gray-200 print-avoid-break print:col-span-2">
+                <div className="flex items-center gap-2 mb-4 print:mb-2">
+                  <Heart size={18} className="text-accent print:w-3.5 print:h-3.5" />
+                  <h4 className="text-lg print:text-[11px] font-bold text-gray-900 dark:text-white print:text-gray-900 uppercase tracking-wider">
+                    {hobbiesTitle}
+                  </h4>
+                </div>
                 <div className="flex flex-wrap gap-2 print:gap-1.5">
-                  {skillGroup.items.map(item => (
+                  {hobbies.map(hobby => (
                     <span 
-                      key={item} 
-                      className="px-3 py-1.5 print:px-2 print:py-0.5 bg-white dark:bg-gray-800 print:bg-white text-gray-900 dark:text-gray-100 print:text-gray-900 text-sm print:text-[10px] font-medium rounded-lg shadow-sm print:shadow-none border border-gray-100 dark:border-gray-700 print:border-gray-200"
+                      key={hobby} 
+                      className="px-3 py-1.5 print:px-2 print:py-0.5 bg-white dark:bg-gray-800 print:bg-white text-gray-700 dark:text-gray-200 print:text-gray-800 text-sm print:text-[10px] font-medium rounded-lg shadow-sm print:shadow-none border border-gray-100 dark:border-gray-700 print:border-gray-200"
                     >
-                      {item}
+                      {hobby}
                     </span>
                   ))}
                 </div>
-              </div>
-            ))}
-
-            <div className="p-6 print:p-3 bg-accent/5 dark:bg-accent/10 print:bg-gray-50 rounded-2xl print:rounded-xl border border-accent/10 dark:border-accent/20 print:border-gray-200 print-avoid-break">
-              <div className="flex items-center gap-2 mb-4 print:mb-2">
-                <Heart size={18} className="text-accent print:w-3.5 print:h-3.5" />
-                <h4 className="text-lg print:text-[11px] font-bold text-gray-900 dark:text-white print:text-gray-900 uppercase tracking-wider">
-                  {hobbiesTitle}
-                </h4>
-              </div>
-              <div className="flex flex-wrap gap-2 print:gap-1.5">
-                {hobbies.map(hobby => (
-                  <span 
-                    key={hobby} 
-                    className="px-3 py-1.5 print:px-2 print:py-0.5 bg-white dark:bg-gray-800 print:bg-white text-gray-700 dark:text-gray-200 print:text-gray-800 text-sm print:text-[10px] font-medium rounded-lg shadow-sm print:shadow-none border border-gray-100 dark:border-gray-700 print:border-gray-200"
-                  >
-                    {hobby}
-                  </span>
-                ))}
               </div>
             </div>
           </div>

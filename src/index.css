@@ -47,6 +47,8 @@
     color: #111827 !important;
     font-size: 11pt !important;
     line-height: 1.4 !important;
+    height: auto !important;
+    overflow: visible !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -59,6 +61,14 @@
 
   main {
     padding-top: 0 !important;
+    overflow: visible !important;
+  }
+
+  .print-timeline-item,
+  main,
+  main > div {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   /* Prevent awkward page break cuts inside timeline and skill blocks */
