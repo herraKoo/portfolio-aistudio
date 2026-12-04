@@ -370,15 +370,15 @@ export const translations: Record<Language, TranslationData> = {
           status: "ongoing",
           description: "Tietojenkäsittelyn tradenomiopinnot erikoistuen ICT-infrastruktuuriin ja pilvipalveluihin. Siirryin XAMK:ista siirtohaulla Haaga-Heliaan, jonka monipuolinen ja käytännönläheinen kurssitarjonta vastaa erinomaisesti ammatillista kiinnostustani infra- ja pilviteknologioihin.",
           progress: {
-            completed: 139,
+            completed: 149,
             total: 210,
             unit: "op",
             title: "Opintojen edistyminen",
-            remainingText: "Enää 71 op jäljellä valmistumiseen",
+            remainingText: "Enää 61 op jäljellä valmistumiseen",
             milestones: [
               { label: "Aloitus", credits: "0 op", status: "completed" },
               { label: "Puoliväli", credits: "105 op", status: "completed" },
-              { label: "Nykyhetki", credits: "139 op", status: "current" },
+              { label: "Nykyhetki", credits: "149 op", status: "current" },
               { label: "Valmistuminen", credits: "210 op", status: "upcoming" }
             ]
           }
@@ -811,15 +811,15 @@ export const translations: Record<Language, TranslationData> = {
           status: "ongoing",
           description: "BBA in Business Information Technology, specializing in ICT Infrastructure and Cloud Services. Transferred from XAMK via the official transfer application system to take advantage of Haaga-Helia's comprehensive curriculum directly aligned with ICT infrastructure and cloud computing.",
           progress: {
-            completed: 139,
+            completed: 149,
             total: 210,
             unit: "ECTS",
             title: "Degree Progress",
-            remainingText: "Only 71 ECTS remaining until graduation",
+            remainingText: "Only 61 ECTS remaining until graduation",
             milestones: [
               { label: "Start", credits: "0 ECTS", status: "completed" },
               { label: "Halfway", credits: "105 ECTS", status: "completed" },
-              { label: "Current", credits: "139 ECTS", status: "current" },
+              { label: "Current", credits: "149 ECTS", status: "current" },
               { label: "Graduation", credits: "210 ECTS", status: "upcoming" }
             ]
           }
